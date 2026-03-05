@@ -1,0 +1,34 @@
+
+using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+
+namespace BuggyApp.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class InvoiceController : ControllerBase
+    {
+        [HttpGet]
+        public IActionResult GetInvoice()
+        {
+            // create some example items (replace with real data access later)
+            List<Item> items = new List<Item>
+            {
+                new Item { name = "Widget A", price = 19.99 },
+                new Item { name = "Widget B", price = 29.99 }
+            };
+
+            if (items != null && items.Count > 0)
+            {
+                return Ok(new { items });
+            }
+            return NotFound("No invoice found");
+        }
+
+        public class Item
+        {
+            public string name { get; set; }
+            public double price { get; set; }
+        }
+    }
+}
